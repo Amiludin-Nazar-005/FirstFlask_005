@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask App Sederhana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='atur_style.css') }}">
+      <!-- Link ke CSS -->
+</head>
+<body>
+    <h1>Aplikasi Flask dengan POST Parsing</h1>
+    <form action="/submit" method="POST">
+        <input type="text" name="nama" placeholder="Masukkan nama">
+        <button type="submit">Kirim</button>
+     <!-- Button untuk submit -->
+    </form>
+    <p>{{ hasil }}</p>
+ <!-- Label untuk menampilkan hasil parsing -->
+
+    <script>
+        // JavaScript untuk menangani submit form tanpa reload halaman
+        document.getElementById('myForm').addEventListener('submit', function(e) {
+            e.preventDefault();  // Mencegah reload halaman
+            
+            const nama = document.getElementById('nama').value;
+            fetch('/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ nama: nama })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').textContent = data.pesan;  // Tampilkan hasil di label
+            });
+        });
+    </script>
+</body>
+</html>
